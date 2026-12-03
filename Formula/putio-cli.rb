@@ -5,22 +5,22 @@
 class PutioCli < Formula
   desc "Agent-first cli for the put.io api"
   homepage "https://github.com/putdotio/putio-cli"
-  url "https://github.com/putdotio/putio-cli/archive/refs/tags/v2.0.1.tar.gz"
-  version "2.0.1"
-  sha256 "89a7778068fd2c876e622286e0744e0916bb7771ba9f42b886b19e5f779dabbd"
+  url "https://github.com/putdotio/putio-cli/archive/refs/tags/v2.0.2.tar.gz"
+  version "2.0.2"
+  sha256 "3fcdfce56ae2bdf58aaea886d47ed96ddcd27ab3b2593cbd21b7b3f529d722e0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/putdotio/putio-cli/releases/download/v2.0.1/putio-cli-2.0.1-darwin-arm64.tar.gz"
-      sha256 "29c34141066f032de4f00f03d6dd1c174594df6882eb44bd1bc63a51c8ec0231"
+      url "https://github.com/putdotio/putio-cli/releases/download/v2.0.2/putio-cli-2.0.2-darwin-arm64.tar.gz"
+      sha256 "ec9d8a704d081f762e382473aa8efa91eb7497224fda219979dd5c5d21bb33f5"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/putdotio/putio-cli/releases/download/v2.0.1/putio-cli-2.0.1-linux-amd64.tar.gz"
-      sha256 "28732100717d82c922f6041861f1889ef274a1418d59876ea71e42ad1ef3bb20"
+      url "https://github.com/putdotio/putio-cli/releases/download/v2.0.2/putio-cli-2.0.2-linux-amd64.tar.gz"
+      sha256 "6753f32bd753b48408accd4e615bb3a91b33af56d7b0b29e08efc44a970c14b8"
     end
   end
 
