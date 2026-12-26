@@ -1,9 +1,9 @@
 class Putemu < Formula
   desc "Offline put.io API emulator for building and testing clients"
   homepage "https://github.com/putdotio/homebrew-tap"
-  url "https://github.com/putdotio/homebrew-tap/releases/download/putemu-v0.3.0/putemu-0.3.0-macos-arm64.tar.gz"
-  version "0.3.0"
-  sha256 "18891c44f502a15d2c08274585f7feb0a9d821b73601b36726621d45c4feb10f"
+  url "https://github.com/putdotio/homebrew-tap/releases/download/putemu-v0.3.1/putemu-0.3.1-macos-arm64.tar.gz"
+  version "0.3.1"
+  sha256 "474c0c715e77fb29ee8563a254a352b049426a2e7633dbdeb56f596d2fc887e0"
   license "MIT"
 
   on_macos do
@@ -12,12 +12,12 @@ class Putemu < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/putdotio/homebrew-tap/releases/download/putemu-v0.3.0/putemu-0.3.0-linux-arm64.tar.gz"
-      sha256 "742ab5875ea9c8dbca11c782472ac7704fc9ab5143844fcd8c10a1409b51150e"
+      url "https://github.com/putdotio/homebrew-tap/releases/download/putemu-v0.3.1/putemu-0.3.1-linux-arm64.tar.gz"
+      sha256 "f1a02cfdf5d17ad1709f16df1c5a2b2a8cba8f20be706e3cf3a5dfec9092ab44"
     end
     on_intel do
-      url "https://github.com/putdotio/homebrew-tap/releases/download/putemu-v0.3.0/putemu-0.3.0-linux-x64.tar.gz"
-      sha256 "c57882042f53727d17a5a0668397abccffe13fdf454d9038f20387ccba69e1e4"
+      url "https://github.com/putdotio/homebrew-tap/releases/download/putemu-v0.3.1/putemu-0.3.1-linux-x64.tar.gz"
+      sha256 "f3de6ce64fbe1016adcea4521a02dab995a458503fb545cf91396e7c4b7fbc93"
     end
   end
 
