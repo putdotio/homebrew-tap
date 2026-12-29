@@ -39,5 +39,6 @@ jobs:
           set -euo pipefail
           test "$(git -C "$(brew --repository putdotio/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
           brew trust --formula putdotio/tap/putio-cli
+          brew audit --strict --formula putdotio/tap/putio-cli
           brew install putdotio/tap/putio-cli
           brew test putdotio/tap/putio-cli
