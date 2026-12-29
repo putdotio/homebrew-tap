@@ -18,7 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, ubuntu-24.04]
+        runner:
+          - ${{ vars.CI_RUNNER_MACOS || 'zci-macos-small' }}
+          - ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,5 +41,6 @@ jobs:
           set -euo pipefail
           test "$(git -C "$(brew --repository putdotio/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
           brew trust --formula putdotio/tap/putio-cli
+          brew audit --strict --formula putdotio/tap/putio-cli
           brew install putdotio/tap/putio-cli
           brew test putdotio/tap/putio-cli
