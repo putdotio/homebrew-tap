@@ -1,0 +1,43 @@
+name: Verify Homebrew candidate
+
+on:
+  push:
+    branches: ["homebrew-candidate/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  install:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, ubuntu-24.04]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check candidate scope
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          test "$(git diff --name-status HEAD^ HEAD)" = $'M\tFormula/putio-cli.rb'
+          test -f Formula/putio-cli.rb && test ! -L Formula/putio-cli.rb
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+      - name: Install and test the candidate
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          set -euo pipefail
+          test "$(git -C "$(brew --repository putdotio/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          brew trust --formula putdotio/tap/putio-cli
+          brew install putdotio/tap/putio-cli
+          brew test putdotio/tap/putio-cli
