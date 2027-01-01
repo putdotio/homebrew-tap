@@ -5,7 +5,6 @@
 class PutioSync < Formula
   desc "Put.io folder sync app"
   homepage "https://github.com/putdotio/putio-sync"
-  version "2.1.4"
 
   on_macos do
     if Hardware::CPU.intel?
@@ -44,6 +43,6 @@ class PutioSync < Formula
   end
 
   test do
-    system "#{bin}/putio-sync -version"
+    system "#{bin}/putio-sync", "-version"
   end
 end
