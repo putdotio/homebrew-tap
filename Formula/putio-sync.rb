@@ -44,6 +44,6 @@ class PutioSync < Formula
   end
 
   test do
-    system "#{bin}/putio-sync -version"
+    system "#{bin}/putio-sync", "-version"
   end
 end

@@ -28,29 +28,47 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
-      - name: Choose the formula
+      - name: Choose the formulas
         env:
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          formula=putio-cli
           if [ "$EVENT" = push ]; then
             case "$(git diff --name-status HEAD^ HEAD)" in
-              $'M\tFormula/putio-cli.rb') ;;
-              $'M\tFormula/putio-emulator.rb') formula=putio-emulator ;;
+              $'M\tFormula/putio-cli.rb') files=Formula/putio-cli.rb ;;
+              $'M\tFormula/putio-emulator.rb') files=Formula/putio-emulator.rb ;;
               *) echo "::error::a candidate changes one formula and nothing else"; exit 1 ;;
             esac
+          elif ! git diff --quiet HEAD^ HEAD -- .github/workflows/verify.yml; then
+            files="$(git ls-files -- 'Formula/*.rb')"
+          else
+            # Leaves out removed formulas and lists a renamed one by its new name.
+            files="$(git diff --name-only --no-renames --diff-filter=d HEAD^ HEAD -- 'Formula/*.rb')"
           fi
-          test -f "Formula/$formula.rb" && test ! -L "Formula/$formula.rb"
-          echo "FORMULA=putdotio/tap/$formula" >>"$GITHUB_ENV"
-      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
-      - name: Install and test the candidate
+          formulas=
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            [[ "$file" =~ ^Formula/([a-z0-9][a-z0-9@+._-]*)\.rb$ ]] || { echo "::error::unexpected formula path"; exit 1; }
+            if [ ! -f "$file" ] || [ -L "$file" ]; then echo "::error::$file is not a regular file"; exit 1; fi
+            formulas+=" putdotio/tap/${BASH_REMATCH[1]}"
+          done <<<"$files"
+          echo "Formulas:${formulas:- none}"
+          echo "FORMULAS=${formulas# }" >>"$GITHUB_ENV"
+      - if: env.FORMULAS != ''
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+      - name: Install and test the formulas
+        if: env.FORMULAS != ''
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
           set -euo pipefail
           test "$(git -C "$(brew --repository putdotio/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
-          brew trust --formula "$FORMULA"
-          brew audit --strict --formula "$FORMULA"
-          brew install "$FORMULA"
-          brew test "$FORMULA"
+          for formula in $FORMULAS; do
+            brew trust --formula "$formula"
+            # GoReleaser always writes putio-sync's `version` line, which this rule calls redundant.
+            except=
+            if [ "$formula" = putdotio/tap/putio-sync ]; then except=--except=version; fi
+            brew audit --strict ${except:+"$except"} --formula "$formula"
+            brew install "$formula"
+            brew test "$formula"
+          done
