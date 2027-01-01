@@ -1,14 +1,14 @@
 class PutioEmulator < Formula
   desc "Offline put.io API emulator for building and testing clients"
   homepage "https://github.com/putdotio/putio-emulator"
-  url "https://github.com/putdotio/putio-emulator/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "e3ad49deef6fbcd8b7779c4f6396a8f23c708cc1bafce27ed3d5129ba6ec3657"
+  url "https://github.com/putdotio/putio-emulator/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "194c7a2175bec03330e292a3f2cadd95768f1164393424cebf9d4e144f23b173"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/putdotio/putio-emulator/releases/download/v0.13.0/putilator-0.13.0-macos-arm64.tar.gz"
-      sha256 "dd170fd7d2c5acd5953a4254ab7e23f4d02400f64b2c0a086895d58c2f74f31c"
+      url "https://github.com/putdotio/putio-emulator/releases/download/v0.14.0/putilator-0.14.0-macos-arm64.tar.gz"
+      sha256 "4b4194b2344732e21910f9df14557fc64fac4569187cb56ea038ca051073a33b"
     end
 
     depends_on arch: :arm64
@@ -17,12 +17,12 @@ class PutioEmulator < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/putdotio/putio-emulator/releases/download/v0.13.0/putilator-0.13.0-linux-arm64.tar.gz"
-      sha256 "f966f0ea607c0a8261a55f9bda4847e8e534d22828ace4c1d2d1a64c625266c7"
+      url "https://github.com/putdotio/putio-emulator/releases/download/v0.14.0/putilator-0.14.0-linux-arm64.tar.gz"
+      sha256 "bd240f0827df82cdb3393cd483cb3f4bfbbef2628a35ca1c6b280698f448218f"
     end
     on_intel do
-      url "https://github.com/putdotio/putio-emulator/releases/download/v0.13.0/putilator-0.13.0-linux-x64.tar.gz"
-      sha256 "4076c79085a67746e9c7cadb5d8fb84cb4d075b0828fb96a5ee858183721220a"
+      url "https://github.com/putdotio/putio-emulator/releases/download/v0.14.0/putilator-0.14.0-linux-x64.tar.gz"
+      sha256 "6835acd810fb77e722cb682a95ca1ff77f7fb693b42d84abc55c783bf942c902"
     end
   end
 
