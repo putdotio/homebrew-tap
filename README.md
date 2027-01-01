@@ -7,9 +7,9 @@ Homebrew tap for put.io command-line tools.
 ```bash
 brew tap putdotio/tap
 brew install putio
-brew install putdotio/tap/putemu
+brew install putdotio/tap/putio-emulator
 ```
 
-`putemu` is an offline put.io API emulator for building and testing clients.
+`putio-emulator` installs putilator, an offline put.io API emulator for building and testing clients. Its command is `putilator`.
 
 Formulae in this repository are updated automatically from release automation in the source project repositories.
