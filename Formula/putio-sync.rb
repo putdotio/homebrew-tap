@@ -5,6 +5,7 @@
 class PutioSync < Formula
   desc "Put.io folder sync app"
   homepage "https://github.com/putdotio/putio-sync"
+  version "2.1.4"
 
   on_macos do
     if Hardware::CPU.intel?

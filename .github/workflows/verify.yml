@@ -65,7 +65,10 @@ jobs:
           test "$(git -C "$(brew --repository putdotio/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
           for formula in $FORMULAS; do
             brew trust --formula "$formula"
-            brew audit --strict --formula "$formula"
+            # GoReleaser always writes putio-sync's `version` line, which this rule calls redundant.
+            except=
+            if [ "$formula" = putdotio/tap/putio-sync ]; then except=--except=version; fi
+            brew audit --strict ${except:+"$except"} --formula "$formula"
             brew install "$formula"
             brew test "$formula"
           done
