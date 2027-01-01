@@ -72,3 +72,18 @@ jobs:
             brew install "$formula"
             brew test "$formula"
           done
+
+  verify:
+    if: always()
+    needs: [install]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require the install tests to pass
+        env:
+          INSTALL: ${{ needs.install.result }}
+          CREATED: ${{ github.event.created }}
+        run: |
+          test "$INSTALL" = success ||
+            { test "$CREATED" = true && test "$INSTALL" = skipped; }
