@@ -27,12 +27,21 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
-      - name: Check candidate scope
-        if: github.event_name == 'push'
+      - name: Choose the formula
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          test "$(git diff --name-status HEAD^ HEAD)" = $'M\tFormula/putio-cli.rb'
-          test -f Formula/putio-cli.rb && test ! -L Formula/putio-cli.rb
+          formula=putio-cli
+          if [ "$EVENT" = push ]; then
+            case "$(git diff --name-status HEAD^ HEAD)" in
+              $'M\tFormula/putio-cli.rb') ;;
+              $'M\tFormula/putio-emulator.rb') formula=putio-emulator ;;
+              *) echo "::error::a candidate changes one formula and nothing else"; exit 1 ;;
+            esac
+          fi
+          test -f "Formula/$formula.rb" && test ! -L "Formula/$formula.rb"
+          echo "FORMULA=putdotio/tap/$formula" >>"$GITHUB_ENV"
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
       - name: Install and test the candidate
         env:
@@ -40,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C "$(brew --repository putdotio/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
-          brew trust --formula putdotio/tap/putio-cli
-          brew audit --strict --formula putdotio/tap/putio-cli
-          brew install putdotio/tap/putio-cli
-          brew test putdotio/tap/putio-cli
+          brew trust --formula "$FORMULA"
+          brew audit --strict --formula "$FORMULA"
+          brew install "$FORMULA"
+          brew test "$FORMULA"
