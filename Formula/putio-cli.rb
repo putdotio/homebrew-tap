@@ -13,6 +13,8 @@ class PutioCli < Formula
       url "https://github.com/putdotio/putio-cli/releases/download/v2.1.8/putio-cli-2.1.8-darwin-arm64.tar.gz"
       sha256 "f24f82ccb834ab8d0278b4efd37f488453bca54bf85bec77077961e7dbe6a45e"
     end
+
+    depends_on arch: :arm64
   end
 
   on_linux do
@@ -20,6 +22,8 @@ class PutioCli < Formula
       url "https://github.com/putdotio/putio-cli/releases/download/v2.1.8/putio-cli-2.1.8-linux-amd64.tar.gz"
       sha256 "9c42428c11364992b37ec41aded59d2a86eb4719ca4863b7e301874cbb424b1b"
     end
+
+    depends_on arch: :x86_64
   end
 
   def install
